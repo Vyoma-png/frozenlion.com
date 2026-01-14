@@ -137,7 +137,7 @@
             text-align: left;
         }
 
-        /* TEXT ON TOP OF 3D MODEL UI */
+        /* LIGHT COLOR OVER 3D MODEL UI */
         h1 { font-size: 3.2rem; line-height: 0.95; margin-bottom: 20px; color: var(--gold); text-shadow: 0 4px 12px rgba(0,0,0,0.15); }
         h2 { font-size: 2.4rem; margin-bottom: 15px; color: var(--gold); line-height: 1.1; }
         
@@ -149,7 +149,7 @@
             display: block;
             width: 100%;
             font-weight: 500;
-            text-shadow: 1px 1px 3px rgba(0,0,0,0.3); /* Critical for visibility over dark cocoa model */
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.3); /* Essential for visibility over 3D model */
         }
 
         .stats-grid {
@@ -436,13 +436,17 @@
             
             const vPage = document.getElementById('varieties-page');
             vPage.style.display = 'block';
-            setTimeout(() => vPage.style.opacity = '1', 10);
+            setTimeout(() => {
+                vPage.style.opacity = '1';
+                vPage.classList.add('active');
+            }, 10);
             document.body.style.overflow = 'hidden';
         }
 
         function closeVarieties() {
             const vPage = document.getElementById('varieties-page');
             vPage.style.opacity = '0';
+            vPage.classList.remove('active');
             setTimeout(() => {
                 vPage.style.display = 'none';
                 document.body.style.overflow = 'auto';
@@ -486,7 +490,7 @@
             ctx.fillText('FROZEN LION', 1024, 800);
             ctx.font = '700 60px sans-serif';
             ctx.fillStyle = '#B88E46';
-            ctx.fillText('EST 2025', 1024, 900);
+            ctx.fillText('EST. 2025', 1024, 900);
 
             const texture = new THREE.CanvasTexture(canvas);
             const bodyGeo = new THREE.CylinderGeometry(1.5, 1.3, 4, 128);
@@ -517,9 +521,11 @@
             let targetOpacity = 1;
 
             if (!isMobile) {
+                // Pin Model strictly to RIGHT side to allow text on LEFT CORNER
                 if (scrollPercent < 0.85) { 
                     targetX = 2.8; 
                     targetScale = 1.8;
+                    // Dramatic entrance logic
                     if (scrollPercent < 0.15) {
                         targetX = 1.3;
                         targetScale = 2.1;
